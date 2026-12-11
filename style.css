@@ -1,0 +1,105 @@
+/* Route 254 website. Colours and lettering are the game's own (Route254CandyKit). */
+@font-face { font-family: "Barlow Condensed"; font-weight: 900; font-style: italic; font-display: swap; src: url("fonts/BarlowCondensed-BlackItalic.ttf") format("truetype"); }
+@font-face { font-family: "Barlow Condensed"; font-weight: 700; font-style: normal; font-display: swap; src: url("fonts/BarlowCondensed-Bold.ttf") format("truetype"); }
+@font-face { font-family: "Barlow"; font-weight: 500; font-style: normal; font-display: swap; src: url("fonts/Barlow-Medium.ttf") format("truetype"); }
+
+:root {
+  color-scheme: dark;
+  --soot: #08090c;
+  --panel: #12141a;
+  --edge: #2b2f39;
+  --white: #ffffff;
+  --text: #c9ced6;
+  --signal: #ffd21c;
+  --ink: #0b0b0c;
+  --amber: #ffb42a;
+  --side: clamp(20px, 5vw, 72px);
+  --big: "Barlow Condensed", "Arial Narrow", Impact, sans-serif;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body { margin: 0; background: var(--soot); color: var(--text); font: 500 18px/1.6 "Barlow", "Segoe UI", Roboto, Arial, sans-serif; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: var(--signal); text-underline-offset: 3px; }
+a:focus-visible { outline: 3px solid var(--signal); outline-offset: 4px; }
+h1, h2, h3, p, ul, ol { margin: 0; }
+h2 { font: italic 900 clamp(38px, 5.4vw, 64px)/.98 var(--big); color: var(--white); text-wrap: balance; }
+
+.skip { position: absolute; left: -9999px; }
+.skip:focus { left: 12px; top: 12px; z-index: 9; background: var(--signal); color: var(--ink); padding: 10px 16px; }
+
+/* The game's wordmark: ROUTE and the leaning yellow plate. */
+.wordmark { display: inline-flex; align-items: center; gap: .16em; font: italic 900 1em/1 var(--big); color: var(--white); text-decoration: none; }
+.wordmark b { position: relative; padding: .04em .26em .06em .2em; color: var(--ink); font-weight: 900; isolation: isolate; }
+.wordmark b::before { content: ""; position: absolute; inset: 0; background: var(--signal); transform: skewX(-12deg); z-index: -1; }
+.wordmark b::after { content: ""; position: absolute; inset: .07em .07em; border: .022em solid var(--ink); transform: skewX(-12deg); opacity: .8; }
+
+.top { display: flex; justify-content: space-between; align-items: center; padding: 18px var(--side); font-size: 17px; }
+.top .wordmark { font-size: 30px; }
+.top a:not(.wordmark) { display: inline-block; padding: 10px 0; color: var(--white); }
+.hero .top a:not(.wordmark) { padding: 10px 14px; background: #000; }
+
+/* Opening: the 98 in the neon garage. */
+.hero { position: relative; background: #000; overflow: hidden; }
+.hero .top { position: absolute; inset: 0 0 auto; z-index: 2; justify-content: flex-end; }
+.hero picture img { width: 100%; height: min(86vh, 860px); min-height: 600px; object-fit: cover; object-position: 78% 50%; }
+.hero .say { position: absolute; left: var(--side); top: 50%; transform: translateY(-50%); width: min(540px, 42vw); z-index: 1; }
+.hero h1 { font-size: clamp(64px, 9vw, 136px); line-height: 1; }
+.hero .lead { margin-top: 26px; font-size: clamp(19px, 1.7vw, 23px); line-height: 1.5; color: var(--white); max-width: 26em; }
+
+.play { display: inline-block; margin-top: 32px; padding: 14px 34px 15px; background: var(--signal); color: var(--ink); font: 700 25px/1.2 var(--big); letter-spacing: .01em; text-decoration: none; clip-path: polygon(16px 0, 100% 0, calc(100% - 16px) 100%, 0 100%); }
+.play:hover { background: var(--white); }
+.play:focus-visible { outline: none; background: var(--white); box-shadow: inset 0 0 0 4px var(--ink); }
+
+/* What you do, beside a real screenshot. */
+.drive { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: clamp(32px, 5vw, 80px); align-items: center; padding: clamp(64px, 9vw, 128px) var(--side); }
+.drive ul { list-style: none; padding: 0; margin-top: 28px; }
+.drive li + li { margin-top: 18px; }
+.drive strong { color: var(--white); font-weight: 500; }
+.drive img { width: 100%; border: 1px solid var(--edge); }
+
+/* The route board: amber lettering, like the board over a matatu's windscreen. */
+.routes { background: var(--panel); padding: clamp(56px, 8vw, 112px) var(--side); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: clamp(32px, 5vw, 80px); }
+.routes p { margin-top: 18px; max-width: 30em; }
+.board { list-style: none; padding: 10px 28px; background: #000; border: 1px solid var(--edge); font: 700 clamp(22px, 2.6vw, 33px)/1.25 var(--big); color: var(--amber); }
+.board li { display: grid; grid-template-columns: 2.4em 1fr; gap: 12px; padding: 15px 0; }
+.board li + li { border-top: 1px dashed #3a2f16; }
+.board .no { color: var(--white); }
+
+.road img { width: 100%; max-height: 640px; object-fit: cover; object-position: 60% 60%; }
+
+.account { padding: clamp(64px, 9vw, 120px) var(--side); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: clamp(24px, 5vw, 80px); }
+.account p + p { margin-top: 16px; }
+.account div p { max-width: 36em; }
+
+footer { border-top: 1px solid var(--edge); padding: 36px var(--side) 48px; display: flex; flex-wrap: wrap; gap: 14px 40px; align-items: center; font-size: 17px; }
+footer .wordmark { font-size: 30px; margin-right: auto; }
+footer a:not(.wordmark) { padding: 8px 0; color: var(--white); overflow-wrap: anywhere; }
+
+/* The privacy page: one readable column. */
+.policy { max-width: 760px; margin: 0 auto; padding: 24px 24px 96px; }
+.policy h1 { font: italic 900 clamp(46px, 8vw, 72px)/1 var(--big); color: var(--white); }
+.policy h2 { font: 700 30px/1.2 var(--big); margin: 48px 0 12px; }
+.policy h3 { font: 700 23px/1.25 var(--big); color: var(--white); margin: 28px 0 8px; }
+.policy .date { margin: 14px 0 26px; color: var(--white); }
+.policy p + p, .policy ul + p, .policy ol + p { margin-top: 14px; }
+.policy p + ul, .policy p + ol { margin-top: 10px; }
+.policy ul, .policy ol { padding-left: 22px; }
+.policy li + li { margin-top: 6px; }
+.policy li::marker { color: var(--signal); }
+.policy a { overflow-wrap: anywhere; }
+.policy hr { border: 0; border-top: 1px solid var(--edge); margin: 64px 0 0; }
+
+@media (max-width: 1023px) {
+  .hero picture img { height: auto; min-height: 0; aspect-ratio: 860 / 760; object-position: 50% 40%; }
+  .hero .say { position: static; transform: none; width: auto; padding: 4px var(--side) 56px; }
+  .hero h1 { font-size: clamp(60px, 19vw, 104px); }
+  .play { display: block; max-width: 460px; text-align: center; }
+  .drive, .routes, .account { grid-template-columns: minmax(0, 1fr); }
+  .board { padding: 6px 18px; }
+  .road img { aspect-ratio: 4 / 3; }
+  footer { flex-direction: column; align-items: flex-start; }
+}
+
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
